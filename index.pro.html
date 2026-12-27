@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Prime Sites Pro — Sites para salões, clínicas e estética. Mais marcações, menos directs." />
+<link rel="icon" href="data:," />
+<title>Prime Sites Pro — Sites para salões, clínicas e estética</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#2b1245;
+    --purple-2:#451d6e;
+    --purple-soft:#f1eaf8;
+    --teal:#0e7c86;
+    --teal-soft:#e2f2f2;
+    --lime:#b8e62e;
+    --lime-soft:#f2f9dc;
+    --ink:#241a30;
+    --muted:#6b6076;
+    --line:#e7e0ee;
+    --white:#fff;
+    --wa:#1faa55;
+    --wa-dark:#178544;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    overflow-x:clip;
+    margin:0;background:var(--white);color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 0 8px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+    background:var(--purple);color:var(--lime);
+    font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;line-height:1;
+    padding-bottom:3px;
+  }
+  .brand-name{font-weight:800;letter-spacing:.01em;color:var(--purple);font-size:17px;line-height:1.15}
+  .brand-name small{display:block;font-weight:600;color:var(--muted);font-size:12.5px}
+  .top-ig{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+    font-weight:700;font-size:14px;color:var(--purple);
+    border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;min-height:42px;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .top-ig:hover{border-color:var(--teal);background:var(--teal-soft)}
+  .top-ig svg{width:17px;height:17px;flex:none}
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid;gap:36px;align-items:center;
+    padding:28px 0 52px;
+  }
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--lime-soft);color:#4c6b06;
+    font-size:13px;font-weight:800;letter-spacing:.02em;
+    border-radius:999px;padding:6px 13px;margin-bottom:18px;
+  }
+  .hero-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(184,230,46,.35)}
+  h1{
+    font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--purple);
+    font-size:clamp(44px,11vw,76px);line-height:1.02;margin:0 0 6px;letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic;color:var(--teal)}
+  .hero-sub{font-size:clamp(17px,4.4vw,20px);color:var(--muted);margin:12px 0 26px;max-width:34em}
+  .hero-sub strong{color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn-wa{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:16.5px;
+    border-radius:999px;padding:15px 26px;min-height:54px;
+    box-shadow:0 10px 24px rgba(31,170,85,.28);
+    transition:background .15s ease,transform .15s ease;
+  }
+  .btn-wa:hover{background:var(--wa-dark)}
+  .btn-wa:active{transform:scale(.98)}
+  .btn-wa svg{width:22px;height:22px;flex:none}
+  .btn-ghost{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    color:var(--purple);text-decoration:none;font-weight:800;font-size:15.5px;
+    border:1.5px solid var(--line);border-radius:999px;padding:14px 22px;min-height:54px;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .btn-ghost:hover{border-color:var(--purple);background:var(--purple-soft)}
+  .btn-ghost svg{width:18px;height:18px}
+  .hero-note{margin:16px 0 0;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .hero-note .dot{width:4px;height:4px;border-radius:50%;background:var(--teal);flex:none}
+
+  /* phone mockup */
+  .phone-zone{display:flex;justify-content:center;position:relative;padding:6px 0 2px}
+  .phone-zone::before{
+    content:"";position:absolute;inset:auto;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,var(--teal-soft),transparent 68%);
+    top:8%;left:50%;transform:translateX(-72%);z-index:0;
+  }
+  .phone-zone::after{
+    content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle at 60% 40%,var(--lime-soft),transparent 68%);
+    bottom:2%;left:50%;transform:translateX(-18%);z-index:0;
+  }
+  .phone{
+    position:relative;z-index:1;width:min(300px,82vw);
+    background:#fff;border:1px solid var(--line);border-radius:38px;
+    box-shadow:0 30px 60px rgba(43,18,69,.16),0 4px 14px rgba(43,18,69,.08);
+    padding:14px 14px 20px;
+  }
+  .phone-notch{width:96px;height:22px;background:var(--purple);border-radius:999px;margin:0 auto 16px}
+  .phone-head{text-align:center;padding:0 6px}
+  .phone-avatar{
+    width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--purple-2),var(--teal));color:#fff;
+    font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:600;padding-bottom:3px;
+  }
+  .phone-name{font-weight:800;color:var(--purple);font-size:16.5px;line-height:1.25}
+  .phone-tag{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .phone-links{display:grid;gap:9px;margin-top:16px}
+  .phone-link{
+    display:flex;align-items:center;gap:10px;text-decoration:none;
+    border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;
+    font-weight:700;font-size:14px;color:var(--ink);min-height:48px;background:#fff;
+  }
+  .phone-link svg{width:18px;height:18px;flex:none;color:var(--teal)}
+  .phone-link .arr{margin-left:auto;color:#c4b8d4;font-weight:800}
+  .phone-link.main{background:var(--purple);border-color:var(--purple);color:#fff}
+  .phone-link.main svg{color:var(--lime)}
+  .phone-link.main .arr{color:rgba(255,255,255,.55)}
+  .phone-foot{text-align:center;font-size:11.5px;color:#a99bbd;margin-top:14px;font-weight:600;letter-spacing:.04em}
+  .phone-badge{
+    position:absolute;z-index:2;background:#fff;border:1px solid var(--line);
+    border-radius:14px;box-shadow:0 12px 28px rgba(43,18,69,.14);
+    padding:9px 13px;font-size:12.5px;font-weight:800;color:var(--purple);
+    display:flex;align-items:center;gap:8px;line-height:1.3;
+  }
+  .phone-badge small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+  .badge-a{top:16%;left:0}
+  .badge-b{bottom:9%;right:0}
+  .badge-ico{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center}
+  .badge-ico svg{width:16px;height:16px}
+  .badge-a .badge-ico{background:var(--lime-soft);color:#5c7d08}
+  .badge-b .badge-ico{background:var(--teal-soft);color:var(--teal)}
+
+  /* ---------- sections ---------- */
+  section{padding:44px 0}
+  .sec-head{max-width:640px;margin-bottom:28px}
+  .sec-kicker{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+  h2{
+    font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--purple);
+    font-size:clamp(32px,7.5vw,44px);line-height:1.08;margin:0;
+  }
+  h2 em{font-style:italic;color:var(--teal)}
+  .sec-lead{color:var(--muted);margin:12px 0 0;font-size:16.5px}
+
+  .includes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .inc{
+    border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+    background:#fff;
+  }
+  .inc-ico{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;
+    background:var(--purple-soft);color:var(--purple-2);
+  }
+  .inc:nth-child(3n+2) .inc-ico{background:var(--teal-soft);color:var(--teal)}
+  .inc:nth-child(3n) .inc-ico{background:var(--lime-soft);color:#5c7d08}
+  .inc-ico svg{width:21px;height:21px}
+  .inc h3{margin:0 0 4px;font-size:16px;color:var(--purple)}
+  .inc p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+
+  /* pricing */
+  .pricing{background:linear-gradient(180deg,#faf7fd,#fff);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .launch-pill{
+    display:inline-flex;align-items:center;gap:8px;background:var(--purple);color:#fff;
+    font-size:13px;font-weight:800;border-radius:999px;padding:7px 14px;margin-bottom:16px;
+  }
+  .launch-pill .lime{color:var(--lime)}
+  .plans{display:grid;gap:16px}
+  .plan{
+    border:1.5px solid var(--line);border-radius:24px;padding:26px 24px;background:#fff;
+    display:flex;flex-direction:column;
+  }
+  .plan.featured{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 24px 48px rgba(43,18,69,.25)}
+  .plan-tag{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+  .plan.featured .plan-tag{color:var(--lime)}
+  .plan h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;margin:0;color:var(--purple);line-height:1.1}
+  .plan.featured h3{color:#fff}
+  .plan-desc{color:var(--muted);font-size:15px;margin:8px 0 18px}
+  .plan.featured .plan-desc{color:rgba(255,255,255,.78)}
+  .price{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+  .price .amount{font-size:44px;font-weight:800;letter-spacing:-.02em;color:var(--purple);line-height:1}
+  .plan.featured .price .amount{color:#fff}
+  .price .once{font-size:14px;font-weight:700;color:var(--muted)}
+  .plan.featured .price .once{color:rgba(255,255,255,.7)}
+  .price-note{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+  .plan.featured .price-note{color:rgba(255,255,255,.7)}
+  .plan ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px;font-size:15px}
+  .plan li{display:flex;gap:10px;align-items:flex-start}
+  .plan li svg{width:19px;height:19px;flex:none;margin-top:2px;color:var(--teal)}
+  .plan.featured li svg{color:var(--lime)}
+  .plan .btn-wa,.plan .btn-plan{margin-top:auto;width:100%}
+  .btn-plan{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    border:2px solid var(--purple);color:var(--purple);text-decoration:none;
+    font-weight:800;font-size:16px;border-radius:999px;padding:14px 22px;min-height:54px;
+    transition:background .15s ease,color .15s ease;
+  }
+  .btn-plan:hover{background:var(--purple);color:#fff}
+  .btn-plan svg{width:20px;height:20px}
+  .pricing-foot{text-align:center;color:var(--muted);font-size:14.5px;margin:22px auto 0;max-width:34em}
+  .pricing-foot strong{color:var(--purple)}
+
+  /* extra: agenda online */
+  .extra{
+    margin-top:28px;display:grid;overflow:hidden;
+    border:1.5px solid var(--line);border-radius:24px;background:#fff;
+  }
+  .extra-copy{padding:26px 24px}
+  .extra-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--lime-soft);color:#4c6b06;
+    font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    border-radius:999px;padding:6px 12px;margin:0 0 14px;
+  }
+  .extra-copy h3{
+    font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--purple);
+    font-size:clamp(30px,7vw,38px);line-height:1.08;margin:0 0 10px;
+  }
+  .extra-copy h3 em{font-style:italic;color:var(--teal)}
+  .extra-lead{color:var(--muted);font-size:15.5px;margin:0 0 18px;max-width:36em}
+  .extra-lead strong{color:var(--ink)}
+  .extra ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;font-size:15px}
+  .extra li{display:flex;gap:10px;align-items:flex-start}
+  .extra li svg{width:19px;height:19px;flex:none;margin-top:2px;color:var(--teal)}
+  .extra-action{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+  .extra-note{margin:0;color:var(--muted);font-size:14.5px}
+  .extra-note strong{color:var(--purple)}
+  .extra-flow{
+    background:var(--purple);color:#fff;padding:24px;
+    display:flex;flex-direction:column;justify-content:center;gap:0;
+  }
+  .extra-flow-title{
+    font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--lime);margin:0 0 16px;
+  }
+  .flow-step{display:flex;gap:14px;align-items:flex-start;padding:11px 0}
+  .flow-step + .flow-step{border-top:1px solid rgba(255,255,255,.14)}
+  .flow-num{
+    flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(184,230,46,.16);color:var(--lime);
+    font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:600;padding-bottom:2px;
+  }
+  .flow-step p{margin:2px 0 0;font-size:15px;line-height:1.45}
+  .flow-step p strong{display:block;font-size:15.5px}
+  .flow-step p span{color:rgba(255,255,255,.72);font-size:13.5px}
+
+  /* steps */
+  .steps{display:grid;gap:14px;counter-reset:step}
+  .step{
+    display:flex;gap:16px;align-items:flex-start;
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff;
+  }
+  .step-num{
+    flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:600;padding-bottom:2px;
+    background:var(--purple);color:var(--lime);
+  }
+  .step:nth-child(2) .step-num{background:var(--teal);color:#fff}
+  .step:nth-child(3) .step-num{background:var(--lime);color:var(--purple)}
+  .step h3{margin:2px 0 4px;font-size:17px;color:var(--purple)}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+
+  /* faq */
+  .faq{display:grid;gap:10px;max-width:760px}
+  details{
+    border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;
+  }
+  summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:17px 20px;font-weight:800;color:var(--purple);font-size:16px;min-height:56px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .chev{
+    flex:none;width:30px;height:30px;border-radius:50%;background:var(--purple-soft);
+    display:grid;place-items:center;transition:transform .2s ease;
+  }
+  summary .chev svg{width:15px;height:15px;color:var(--purple-2)}
+  details[open] summary .chev{transform:rotate(180deg)}
+  .faq-body{padding:0 20px 19px;color:var(--muted);font-size:15.5px}
+  .faq-body p{margin:0}
+  .faq-body strong{color:var(--ink)}
+
+  /* final cta */
+  .final{
+    background:var(--purple);border-radius:28px;color:#fff;text-align:center;
+    padding:44px 24px;position:relative;overflow:hidden;
+  }
+  .final::before{
+    content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(14,124,134,.55),transparent 68%);
+    top:-170px;right:-110px;
+  }
+  .final::after{
+    content:"";position:absolute;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle,rgba(184,230,46,.28),transparent 68%);
+    bottom:-150px;left:-80px;
+  }
+  .final > *{position:relative;z-index:1}
+  .final h2{color:#fff}
+  .final h2 em{color:var(--lime)}
+  .final p{color:rgba(255,255,255,.82);max-width:32em;margin:14px auto 26px;font-size:16.5px}
+  .final .btn-wa{font-size:17px;padding:16px 30px}
+  .final .alt{display:block;margin-top:16px;color:rgba(255,255,255,.85);font-weight:700;font-size:15px;text-decoration:none;padding:8px}
+  .final .alt:hover{color:#fff;text-decoration:underline}
+
+  footer{padding:30px 0 14px;text-align:center;color:var(--muted);font-size:14px}
+  footer .f-brand{font-weight:800;color:var(--purple)}
+  footer a{color:var(--teal);font-weight:700;text-decoration:none;padding:6px 2px;display:inline-block}
+  footer a:hover{text-decoration:underline}
+  footer p{margin:4px 0}
+
+  /* sticky mobile cta */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;width:100%;max-width:100vw;
+    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+  }
+  .sticky-cta .btn-wa{width:100%;box-shadow:0 8px 20px rgba(31,170,85,.3)}
+
+  @media (min-width:760px){
+    body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+    .sticky-cta{display:none}
+    .hero{grid-template-columns:1.08fr .92fr;padding:44px 0 64px}
+    .includes{grid-template-columns:repeat(3,1fr)}
+    .plans{grid-template-columns:1fr 1fr;align-items:stretch}
+    .extra{grid-template-columns:1.15fr .85fr}
+    .extra-copy{padding:34px 36px}
+    .extra-flow{padding:34px 32px}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .step{flex-direction:column}
+    section{padding:60px 0}
+    .final{padding:60px 40px}
+  }
+  @media (max-width:759px){
+    .badge-a{top:1%;left:0}
+    .badge-b{bottom:3%;right:0}
+    .hero-note .dot{display:none}
+    .hero-note{gap:2px 14px}
+  }
+  @media (max-width:420px){
+    .top-ig span{display:none}
+    .top-ig{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Prime Sites Pro">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span class="brand-name">Prime Sites Pro<small>Sites para salões, clínicas e estética</small></span>
+    </a>
+    <a class="top-ig" href="https://www.instagram.com/primesitespro/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+      <span>@primesitespro</span>
+    </a>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="hero-eyebrow">Preços de lançamento · 5 primeiros clientes</span>
+      <h1>Mais marcações,<br><em>menos directs.</em></h1>
+      <p class="hero-sub">Criamos a página do teu salão, clínica ou espaço de estética com <strong>serviços, preços, horários e botão de marcação</strong> — tudo num só link, pronto para a bio do Instagram e para aparecer no Google.</p>
+      <div class="hero-ctas">
+        <a class="btn-wa" href="https://wa.me/351936417971?text=Ol%C3%A1!%20Quero%20a%20proposta%20gr%C3%A1tis%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Pedir proposta grátis
+        </a>
+        <a class="btn-ghost" href="#precos">Ver preços</a>
+      </div>
+      <p class="hero-note">
+        <span>Sem mensalidades escondidas</span><span class="dot" aria-hidden="true"></span>
+        <span>Vês a página antes de ficar no ar</span>
+      </p>
+    </div>
+
+    <div class="phone-zone" aria-hidden="true">
+      <div class="phone-badge badge-a">
+        <span class="badge-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="m9 15.5 2 2 4-4.5"/></svg></span>
+        <span>Marcação direta<small>sem trocar mensagens</small></span>
+      </div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-head">
+          <div class="phone-avatar">S</div>
+          <div class="phone-name">O teu salão</div>
+          <div class="phone-tag">Cabelo · Unhas · Estética</div>
+        </div>
+        <div class="phone-links">
+          <span class="phone-link main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+            Marcar horário <span class="arr">›</span>
+          </span>
+          <span class="phone-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            Serviços e preços <span class="arr">›</span>
+          </span>
+          <span class="phone-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            Horários <span class="arr">›</span>
+          </span>
+          <span class="phone-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            Como chegar <span class="arr">›</span>
+          </span>
+          <span class="phone-link">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            WhatsApp <span class="arr">›</span>
+          </span>
+        </div>
+        <div class="phone-foot">PRIME SITES PRO</div>
+      </div>
+      <div class="phone-badge badge-b">
+        <span class="badge-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></span>
+        <span>Aparece no Google<small>quem procura, encontra</small></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- O QUE FAZEMOS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">O que fazemos</p>
+      <h2>Tudo o que a tua cliente procura, <em>num só link</em></h2>
+      <p class="sec-lead">Página de links ou landing page completa, feita para o teu negócio: a cliente vê, escolhe e marca — sem precisares de responder às mesmas perguntas todos os dias.</p>
+    </div>
+    <div class="includes">
+      <div class="inc">
+        <div class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>Serviços e preços</h3>
+        <p>A tua tabela completa, clara e sempre atualizada.</p>
+      </div>
+      <div class="inc">
+        <div class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h3>Horários</h3>
+        <p>Os dias e horas em que estás aberta, sem dúvidas.</p>
+      </div>
+      <div class="inc">
+        <div class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg></div>
+        <h3>Localização</h3>
+        <p>Morada com ligação direta para como chegar.</p>
+      </div>
+      <div class="inc">
+        <div class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="m9 15.5 2 2 4-4.5"/></svg></div>
+        <h3>Botão de marcação</h3>
+        <p>Um toque e a cliente marca contigo.</p>
+      </div>
+      <div class="inc">
+        <div class="inc-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></div>
+        <h3>WhatsApp direto</h3>
+        <p>Quem preferir falar, fala contigo num toque.</p>
+      </div>
+      <div class="inc">
+        <div class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></div>
+        <h3>Google e bio</h3>
+        <p>Pronta para a bio do Instagram e para quem te procura no Google.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section class="pricing" id="precos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="launch-pill">Lançamento <span class="lime">· só para os 5 primeiros clientes</span></span>
+      <h2>Preços de lançamento, <em>sem surpresas</em></h2>
+      <p class="sec-lead">Pagamento único. Sem mensalidades escondidas.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan">
+        <p class="plan-tag">Essencial</p>
+        <h3>Página de links</h3>
+        <p class="plan-desc">O link único para a tua bio, com tudo o que a cliente precisa de saber.</p>
+        <div class="price"><span class="amount">59,90€</span><span class="once">pagamento único</span></div>
+        <p class="price-note">Preço de lançamento — 5 primeiros clientes</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Serviços, preços e horários</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Botão de marcação e WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Localização e como chegar</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Pronta para a bio do Instagram</li>
+        </ul>
+        <a class="btn-plan" href="https://wa.me/351936417971?text=Ol%C3%A1!%20Quero%20a%20proposta%20gr%C3%A1tis%20para%20o%20meu%20neg%C3%B3cio.%20Interessa-me%20a%20p%C3%A1gina%20de%20links." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Quero a página de links
+        </a>
+      </article>
+
+      <article class="plan featured">
+        <p class="plan-tag">Mais completa</p>
+        <h3>Landing page</h3>
+        <p class="plan-desc">Uma página completa do teu negócio, feita para convencer e converter em marcações.</p>
+        <div class="price"><span class="amount">79,90€</span><span class="once">pagamento único</span></div>
+        <p class="price-note">Preço de lançamento — 5 primeiros clientes</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Tudo o que a página de links inclui</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Apresentação do teu espaço e serviços</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Preparada para aparecer no Google</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Botão de marcação e WhatsApp em destaque</li>
+        </ul>
+        <a class="btn-wa" href="https://wa.me/351936417971?text=Ol%C3%A1!%20Quero%20a%20proposta%20gr%C3%A1tis%20para%20o%20meu%20neg%C3%B3cio.%20Interessa-me%20a%20landing%20page." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Quero a landing page
+        </a>
+      </article>
+    </div>
+    <p class="pricing-foot">Não sabes qual escolher? <strong>Pede a proposta grátis</strong> e dizemos-te qual faz mais sentido para o teu negócio.</p>
+
+    <article class="extra" aria-labelledby="extra-agenda-title">
+      <div class="extra-copy">
+        <p class="extra-tag">Extra opcional</p>
+        <h3 id="extra-agenda-title">Configuração da <em>agenda online</em></h3>
+        <p class="extra-lead">Ainda não tens agenda? <strong>Configuramos tudo por ti</strong> e ligamos o botão de marcação da tua página diretamente a ela — a cliente escolhe e marca sozinha, sem directs.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Serviços com preços e duração</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Profissionais e os seus horários</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Sincronização com o Google Calendar de cada profissional</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Botão de marcação da página ligado à agenda</li>
+        </ul>
+        <div class="extra-action">
+          <a class="btn-wa" href="https://wa.me/351936417971?text=Ol%C3%A1!%20Quero%20a%20proposta%20gr%C3%A1tis%20para%20o%20meu%20neg%C3%B3cio.%20Tamb%C3%A9m%20quero%20a%20configura%C3%A7%C3%A3o%20da%20agenda%20online." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Pedir com a agenda online
+          </a>
+          <p class="extra-note"><strong>Preço do extra:</strong> pede na tua proposta.</p>
+        </div>
+      </div>
+      <div class="extra-flow">
+        <p class="extra-flow-title">Como a cliente marca</p>
+        <div class="flow-step">
+          <span class="flow-num" aria-hidden="true">1</span>
+          <p><strong>Escolhe os serviços</strong><span>com preços e duração à vista</span></p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num" aria-hidden="true">2</span>
+          <p><strong>Escolhe a profissional</strong><span>e o dia e a hora que lhe convêm</span></p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num" aria-hidden="true">3</span>
+          <p><strong>Confirma a marcação</strong><span>e cai direto na agenda — sem directs</span></p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">Como funciona</p>
+      <h2>Simples, do primeiro olá <em>à primeira marcação</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h3>Mandas as informações</h3>
+          <p>Nome do negócio, serviços, preços, horários e localização. Tratamos do resto.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h3>Preparamos e mostramos-te</h3>
+          <p>Criamos a tua página e mostramos-te antes de ficar no ar. Só avança com o teu OK.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h3>Pões o link na bio</h3>
+          <p>Colocas o link na bio do Instagram e começas a receber marcações.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">Perguntas frequentes</p>
+      <h2>Dúvidas? <em>Respondemos já</em></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Quanto custa?
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+        </summary>
+        <div class="faq-body"><p>Nesta fase de lançamento: <strong>página de links 59,90€</strong> ou <strong>landing page 79,90€</strong>, só para os 5 primeiros clientes. Pagamento único, sem mensalidades escondidas.</p></div>
+      </details>
+      <details>
+        <summary>O que inclui?
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+        </summary>
+        <div class="faq-body"><p>Serviços, preços, horários, localização, botão de marcação e WhatsApp — tudo num só link, pronto a pôr na bio e a aparecer no Google.</p></div>
+      </details>
+      <details>
+        <summary>Quanto tempo demora?
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+        </summary>
+        <div class="faq-body"><p>Depois de recebermos as tuas informações, tratamos de tudo e mostramos-te a página antes de ficar no ar.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<div class="wrap">
+  <div class="final">
+    <h2>Pronta para teres <em>mais marcações?</em></h2>
+    <p>Diz-nos o nome do teu negócio e a localidade, e preparamos a tua proposta grátis — sem compromisso.</p>
+    <a class="btn-wa" href="https://wa.me/351936417971?text=Ol%C3%A1!%20Quero%20a%20proposta%20gr%C3%A1tis%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      Pedir proposta grátis no WhatsApp
+    </a>
+    <a class="alt" href="https://www.instagram.com/primesitespro/" target="_blank" rel="noopener">ou segue-nos no Instagram · @primesitespro</a>
+  </div>
+
+  <footer>
+    <p><span class="f-brand">Prime Sites Pro</span> — Sites para salões, clínicas e estética</p>
+    <p><a href="https://www.instagram.com/primesitespro/" target="_blank" rel="noopener">Instagram @primesitespro</a> · <a href="https://wa.me/351936417971?text=Ol%C3%A1!%20Quero%20a%20proposta%20gr%C3%A1tis%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">WhatsApp 936 417 971</a></p>
+  </footer>
+</div>
+
+<div class="sticky-cta">
+  <a class="btn-wa" href="https://wa.me/351936417971?text=Ol%C3%A1!%20Quero%20a%20proposta%20gr%C3%A1tis%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    Pedir proposta grátis
+  </a>
+</div>
+
+</body>
+</html>
